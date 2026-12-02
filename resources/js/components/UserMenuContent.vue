@@ -10,7 +10,7 @@ import {
 import UserInfo from '@/components/UserInfo.vue';
 import { useAppearance } from '@/composables/useAppearance';
 import type { User } from '@/types';
-import { logout } from '@/wayfinder/routes';
+import { destroy as logout } from '@/wayfinder/session';
 
 type Props = {
     user: User;

@@ -1,19 +1,21 @@
 # Laravel for Rust Application
 
-This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Rust application with an Inertia + Vue + TypeScript + Tailwind frontend: a port of the Inertia.js v3 kitchen sink demo (https://github.com/inertiajs/demo-v3). The `inertia-frontend` skill shows React examples; the same Inertia patterns apply, written with `@inertiajs/vue3`.
 
 ## Project Layout
 
 - `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
 - `src/routes/` — Route definitions (`web.rs`, `api.rs`, `channels.rs`).
 - `src/http/handlers/` — Request handlers organized by resource.
-- `src/http/middleware/` — Application middleware (including `HandleInertiaRequests`).
+- `src/http/middleware/` — Application middleware (including `HandleInertiaRequests` and the `QUERY` method layer).
+- `src/http/precognition.rs` — The `Precognitive<T>` extractor, which answers Precognition requests.
 - `src/models/` — Database models and factories.
 - `src/config/` — Application configuration structs.
 - `src/console/` — Console commands.
-- `src/events/` & `src/listeners/` — Application events and listeners.
+- `src/events/` — Application events, including the broadcast events behind live props.
 - `database/migrations/` — SQL migrations.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia Vue page components.
+- `resources/js/wayfinder/` — Typed route helpers generated from `laravel route:list` by `npm run wayfinder` (don't edit; regenerate after changing routes or handlers).
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands
@@ -22,7 +24,8 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
-- Typecheck frontend: `npm run types:check`
+- Typecheck frontend: `npm run types:check` (vue-tsc)
+- Regenerate route helpers: `npm run wayfinder`
 - Lint/format frontend: `npm run check` / `npm run check:fix`
 - Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
 

@@ -31,7 +31,7 @@ const breadcrumbs: BreadcrumbItem[] = [
             <FeatureHeader
                 title="Deferred Props"
                 docs="data-props/deferred-props"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L16"
+                handler="src/http/handlers/features/data_loading/deferred_props.rs"
             >
                 Lazy-loaded props with skeleton fallbacks. Expensive data loads
                 after the initial page render.
@@ -49,7 +49,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                 <!-- Deferred: slowStats (default group) -->
                 <FeatureCard title="Deferred Stats">
                     <template #description>
-                        <code class="text-xs">Inertia::defer()</code>. Default
+                        <code class="text-xs">inertia::defer()</code>. Default
                         group, ~800ms delay.
                     </template>
                     <Deferred data="slowStats">
@@ -83,7 +83,8 @@ const breadcrumbs: BreadcrumbItem[] = [
                 <!-- Deferred: heavyData (named group "heavy") -->
                 <FeatureCard title="Heavy Data">
                     <template #description>
-                        <code class="text-xs">Inertia::defer(fn, 'heavy')</code
+                        <code class="text-xs"
+                            >inertia::defer(..).group("heavy")</code
                         >. Named group, ~1.5s delay.
                     </template>
                     <Deferred data="heavyData">
@@ -176,8 +177,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
                 <FeatureCard title="Rescued Deferred Prop" badge="v3.1">
                     <template #description>
-                        <code class="text-xs"
-                            >Inertia::defer(fn, rescue: true)</code
+                        <code class="text-xs">inertia::defer(..).rescue()</code
                         >. When the closure throws, the prop is marked rescued
                         and the <code class="text-xs">rescue</code> slot renders
                         instead of the fallback. Retry sends an

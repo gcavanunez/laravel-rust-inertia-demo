@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { useHttpApi } from '@/wayfinder/App/Http/Controllers/Feature/HttpController';
+import { store as useHttpApi } from '@/wayfinder/features/http/use_http';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'HTTP' }, { title: 'useHttp' }];
 
@@ -46,7 +46,7 @@ function cancelRequest() {
             <FeatureHeader
                 title="useHttp"
                 docs="the-basics/http-requests"
-                controller="app/Http/Controllers/Feature/HttpController.php#L12"
+                handler="src/http/handlers/features/http/use_http.rs"
             >
                 Non-Inertia HTTP requests with
                 <code class="text-xs">useHttp()</code>. Like

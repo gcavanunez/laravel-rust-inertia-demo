@@ -40,7 +40,7 @@ const currentPath = computed(() => page.url);
             <FeatureHeader
                 title="Persistent Layouts"
                 docs="the-basics/layouts#persistent-layouts"
-                controller="app/Http/Controllers/Feature/LayoutController.php#L11"
+                handler="src/routes/web.rs"
             >
                 Layout state survives page navigations. The stopwatch and
                 counter below live in the layout and persist as you switch

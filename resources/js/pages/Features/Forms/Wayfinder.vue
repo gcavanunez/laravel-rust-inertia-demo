@@ -9,17 +9,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import {
-    submitUseForm,
-    submitFormComponent,
-    toggleFavorite,
-    wayfinder as wayfinderAction,
-    storeAccount,
-} from '@/wayfinder/App/Http/Controllers/Feature/FormController';
-import contacts from '@/wayfinder/routes/contacts';
-import type { Inertia } from '@/wayfinder/types';
+import { store as submitUseForm } from '@/wayfinder/features/forms/use_form';
+import { store as submitFormComponent } from '@/wayfinder/features/forms/form_component';
+import { store as toggleFavorite } from '@/wayfinder/features/forms/optimistic_toggles';
+import { show as wayfinderAction } from '@/wayfinder/features/forms/wayfinder';
+import { store as storeAccount } from '@/wayfinder/features/forms/precognition';
+import contacts from '@/wayfinder/contacts';
+import type { Contact } from '@/types';
 
-defineProps<Inertia.Pages.Features.Forms.Wayfinder>();
+defineProps<{
+    sampleContact: Contact;
+}>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -32,13 +32,13 @@ const hardcodedForm = useForm('wayfinder-hardcoded', {
     email: '',
 });
 
-// Controller action useForm
+// Handler action useForm
 const actionForm = useForm('wayfinder-action', {
     name: '',
     email: '',
 });
 
-// Named route useForm
+// Resource module useForm
 const namedForm = useForm('wayfinder-named', {
     name: '',
     email: '',
@@ -61,11 +61,17 @@ const precogForm = useForm({
             <FeatureHeader
                 title="Wayfinder"
                 docs="the-basics/routing#generating-urls"
-                controller="app/Http/Controllers/Feature/FormController.php#L109"
+                handler="src/http/handlers/features/forms/wayfinder.rs"
             >
-                Wayfinder generates type-safe TypeScript functions from your
-                Laravel routes. Each section compares hardcoded URLs with
-                Wayfinder equivalents across Inertia's APIs.
+                Laravel Wayfinder generates type-safe TypeScript functions from
+                Laravel PHP routes. This app does the same for its Rust routes:
+                <code class="text-xs">npm run wayfinder</code> (also run by
+                Vite) reads
+                <code class="text-xs">laravel route:list --json</code>
+                and writes a module per handler module to
+                <code class="text-xs">resources/js/wayfinder</code>. Each
+                section compares hardcoded URLs with the generated helpers
+                across Inertia's APIs.
             </FeatureHeader>
 
             <div class="space-y-10">
@@ -207,20 +213,28 @@ const precogForm = useForm({
                 </div>
 
                 <!-- ============================================ -->
-                <!-- SECTION: Controller Action Imports            -->
+                <!-- SECTION: Handler Imports                      -->
                 <!-- ============================================ -->
                 <div class="space-y-4">
                     <div>
                         <h2 class="text-lg font-semibold tracking-tight">
-                            Controller Actions
+                            Handler Actions
                         </h2>
                         <p class="text-sm text-muted-foreground">
-                            Import by controller method. Keeps frontend in sync
-                            with your PHP controllers.
+                            Import by Rust handler. The handlers in
+                            <code class="text-xs"
+                                >src/http/handlers/features/forms/use_form.rs</code
+                            >
+                            become
+                            <code class="text-xs"
+                                >@/wayfinder/features/forms/use_form</code
+                            >, so renaming a route or a handler shows up as a
+                            type error.
                         </p>
                         <CodeBlock class="mt-2">
                             <textarea>
-                                import { submitUseForm, toggleFavorite } from '@/wayfinder/.../FormController'
+                                import { store as submitUseForm } from '@/wayfinder/features/forms/use_form'
+                                import { store as toggleFavorite } from '@/wayfinder/features/forms/optimistic_toggles'
 
                                 submitUseForm()        // {"url":"/features/forms/use-form","method":"post"}
                                 submitUseForm.url()    // "/features/forms/use-form"
@@ -379,20 +393,25 @@ const precogForm = useForm({
                 </div>
 
                 <!-- ============================================ -->
-                <!-- SECTION: Named Route Imports                  -->
+                <!-- SECTION: Resource Module Imports              -->
                 <!-- ============================================ -->
                 <div class="space-y-4">
                     <div>
                         <h2 class="text-lg font-semibold tracking-tight">
-                            Named Routes
+                            Resource Modules
                         </h2>
                         <p class="text-sm text-muted-foreground">
-                            Import by route name. Mirrors your Laravel route
-                            names exactly.
+                            Import a handler module's default export. Resource
+                            handlers registered with
+                            <code class="text-xs">resource!(contacts)</code>
+                            read like named routes, child modules included, as
+                            in
+                            <code class="text-xs">contacts.notes.store(1)</code
+                            >.
                         </p>
                         <CodeBlock class="mt-2">
                             <textarea>
-                                import contacts from '@/wayfinder/routes/contacts'
+                                import contacts from '@/wayfinder/contacts'
 
                                 contacts.index()     // {"url":"/contacts","method":"get"}
                                 contacts.show(1)     // {"url":"/contacts/1","method":"get"}
@@ -404,7 +423,7 @@ const precogForm = useForm({
                     <div class="grid gap-6 lg:grid-cols-3">
                         <FeatureCard
                             title="useForm"
-                            description="Named route actions work exactly the same as controller actions."
+                            description="Module actions work exactly the same as handler imports."
                         >
                             <CodeBlock code="form.submit(submitUseForm())" />
 
@@ -446,7 +465,7 @@ const precogForm = useForm({
 
                         <FeatureCard
                             title="<Form>"
-                            description="Pass the named route action directly to :action."
+                            description="Pass the module action directly to :action."
                         >
                             <CodeBlock
                                 code='<Form :action="submitFormComponent()">'
@@ -490,7 +509,7 @@ const precogForm = useForm({
 
                         <FeatureCard
                             title="router / <Link>"
-                            description="Use named routes for navigation and programmatic visits."
+                            description="Use module actions for navigation and programmatic visits."
                         >
                             <CodeBlock>
                                 <textarea>
@@ -560,7 +579,8 @@ const precogForm = useForm({
                         </p>
                         <CodeBlock class="mt-2">
                             <textarea>
-                                import { submitFormComponent, toggleFavorite } from '@/wayfinder/.../FormController'
+                                import { store as submitFormComponent } from '@/wayfinder/features/forms/form_component'
+                                import { store as toggleFavorite } from '@/wayfinder/features/forms/optimistic_toggles'
 
                                 submitFormComponent.form()  // {"action":"/features/forms/form-component","method":"post"}
                                 toggleFavorite.form(1)      // {"action":"/features/forms/optimistic-toggle/1","method":"post"}
@@ -639,7 +659,7 @@ const precogForm = useForm({
                             Query Parameters
                         </h2>
                         <p class="text-sm text-muted-foreground">
-                            Append or merge query params on any Wayfinder route.
+                            Append or merge query params on any generated route.
                         </p>
                     </div>
 
@@ -654,7 +674,7 @@ const precogForm = useForm({
                                 // {"url":"/contacts?search=Jane&page=2","method":"get"}
 
                                 toggleFavorite(1, { query: { notify: true } })
-                                // {"url":"/features/forms/optimistic-toggle/1?notify=true","method":"post"}
+                                // {"url":"/features/forms/optimistic-toggle/1?notify=1","method":"post"}
                                 </textarea>
                             </CodeBlock>
 

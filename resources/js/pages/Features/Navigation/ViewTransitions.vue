@@ -27,7 +27,7 @@ const pages = [
             <FeatureHeader
                 title="View Transitions"
                 docs="the-basics/view-transitions"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L40"
+                handler="src/routes/web.rs"
             >
                 Use the browser's native View Transitions API for smooth page
                 navigation animations. Falls back to standard transitions in

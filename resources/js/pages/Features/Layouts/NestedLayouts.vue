@@ -20,7 +20,7 @@ const breadcrumbs: BreadcrumbItem[] = [
             <FeatureHeader
                 title="Nested Layouts"
                 docs="the-basics/layouts#nested-layouts"
-                controller="app/Http/Controllers/Feature/LayoutController.php#L20"
+                handler="src/routes/web.rs"
             >
                 Multi-level layout nesting using
                 <code class="text-xs"

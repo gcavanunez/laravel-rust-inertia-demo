@@ -9,16 +9,16 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 
-import type { App } from '@/wayfinder/types';
+import type { Contact } from '@/types';
 
 defineProps<{
     contacts: {
         data: Array<
             Pick<
-                App.Models.Contact,
+                Contact,
                 'id' | 'first_name' | 'last_name' | 'email' | 'is_favorite'
             > & {
-                organization?: Pick<App.Models.Organization, 'name'> | null;
+                organization?: { name: string } | null;
             }
         >;
     };
@@ -50,10 +50,11 @@ function applyFilter() {
             <FeatureHeader
                 title="Infinite Scroll"
                 docs="data-props/infinite-scroll"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L56"
+                handler="src/http/handlers/features/data_loading/infinite_scroll.rs"
             >
                 Auto, manual, and manual-after modes using
-                <code class="text-xs">Inertia::scroll()</code> with pagination.
+                <code class="text-xs">inertia::scroll_with()</code> with
+                pagination.
             </FeatureHeader>
 
             <!-- Mode selector -->

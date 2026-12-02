@@ -1,5 +1,13 @@
+use laravel::errors::Status as HttpStatus;
 use laravel::prelude::*;
 use serde::Deserialize;
+
+/// The demo's server failure. `src/app.rs` renders it with the `ErrorPage` component even in
+/// debug mode, where other server failures show the debug page.
+#[derive(Debug, thiserror::Error, HttpStatus)]
+#[error("Server Error")]
+#[status(500)]
+pub struct SimulatedServerError;
 
 #[derive(Deserialize)]
 pub enum Status {
@@ -17,7 +25,7 @@ pub async fn show(Params(status): Params<Status>) -> laravel::Result<Response> {
     match status {
         Status::Forbidden => laravel::abort!(403, "Forbidden"),
         Status::NotFound => laravel::abort!(404, "Not Found"),
-        Status::ServerError => laravel::abort!(500, "Server Error"),
+        Status::ServerError => Err(SimulatedServerError.into()),
         // A plain response rather than an error, so it skips the Inertia error page and the
         // client's httpException event handles it instead...
         Status::Unhandled => Ok((StatusCode::IM_A_TEAPOT, laravel::view::Html::raw(TEAPOT)).into_response()),

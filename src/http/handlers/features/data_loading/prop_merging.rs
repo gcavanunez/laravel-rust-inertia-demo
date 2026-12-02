@@ -25,22 +25,25 @@ pub async fn show(request: Request) -> laravel::Result<Page> {
         .map(|(id, name)| json!({ "id": id, "name": name, "updated": time }))
         .collect();
 
-    Ok(inertia::render("Features/DataLoading/PropMerging", props! {
-        notifications => inertia::merge(json!([{
-            "id": rand::random_range(1000..=9999),
-            "message": format!("Notification at {time}"),
-            "type": pick(&NOTIFICATION_TYPES),
-        }])),
-        activities => inertia::merge(json!([{
-            "id": rand::random_range(1000..=9999),
-            "action": pick(&ACTIONS),
-            "subject": pick(&SUBJECTS),
-            "time": time,
-        }]))
-        .prepend(),
-        contacts => inertia::merge(contacts).match_on("id"),
-        timestamp => clock::date_time(),
-    }))
+    Ok(inertia::render(
+        "Features/DataLoading/PropMerging",
+        props! {
+            notifications => inertia::merge(json!([{
+                "id": rand::random_range(1000..=9999),
+                "message": format!("Notification at {time}"),
+                "type": pick(&NOTIFICATION_TYPES),
+            }])),
+            activities => inertia::merge(json!([{
+                "id": rand::random_range(1000..=9999),
+                "action": pick(&ACTIONS),
+                "subject": pick(&SUBJECTS),
+                "time": time,
+            }]))
+            .prepend(),
+            contacts => inertia::merge(contacts).match_on("id"),
+            timestamp => clock::date_time(),
+        },
+    ))
 }
 
 // Each partial reload reveals one more contact, until a reset starts the list over...

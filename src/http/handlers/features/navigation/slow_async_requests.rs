@@ -13,5 +13,8 @@ pub struct Delay {
 pub async fn show(Query(Delay { delay }): Query<Delay>) -> Page {
     task::sleep(delay.clamp(0, 5).seconds()).await;
 
-    inertia::render("Features/Navigation/AsyncRequests", props! { timestamp => clock::date_time() })
+    inertia::render(
+        "Features/Navigation/AsyncRequests",
+        props! { timestamp => clock::date_time() },
+    )
 }

@@ -12,6 +12,9 @@
 # Vite SSR bundle
 /bootstrap/ssr
 
+# Typed route helpers, generated from `laravel route:list` by `npm run wayfinder`
+/resources/js/wayfinder
+
 # Local environment
 .env
 /.cargo/config.local.toml

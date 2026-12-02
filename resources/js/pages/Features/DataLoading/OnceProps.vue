@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { onceProps } from '@/wayfinder/App/Http/Controllers/Feature/DataLoadingController';
+import { show as onceProps } from '@/wayfinder/features/data_loading/once_props';
 
 const props = defineProps<{
     page: number;
@@ -49,7 +49,7 @@ const otherPage = () => (props.page === 1 ? 2 : 1);
             <FeatureHeader
                 title="Once Props"
                 docs="data-props/once-props"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L191"
+                handler="src/http/handlers/features/data_loading/once_props.rs"
             >
                 Props that resolve once and are remembered by the client.
                 Navigate between pages to see the once prop persist while
@@ -130,9 +130,8 @@ const otherPage = () => (props.page === 1 ? 2 : 1);
                 <!-- Static (once) prop -->
                 <FeatureCard title="Once Prop">
                     <template #description>
-                        <code class="text-xs">Inertia::once(fn () => ...)</code
-                        >. Resolved on first load, remembered across
-                        navigations.
+                        <code class="text-xs">inertia::once(async || ..)</code>.
+                        Resolved on first load, remembered across navigations.
                     </template>
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -182,8 +181,8 @@ const otherPage = () => (props.page === 1 ? 2 : 1);
                 <!-- fresh() -->
                 <FeatureCard title=".fresh()">
                     <template #description>
-                        <code class="text-xs">Inertia::once(...)->fresh()</code
-                        >. Forces re-evaluation on every visit.
+                        <code class="text-xs">inertia::once(..).fresh()</code>.
+                        Forces re-evaluation on every visit.
                     </template>
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -213,7 +212,7 @@ const otherPage = () => (props.page === 1 ? 2 : 1);
                 <FeatureCard title=".until(5s)">
                     <template #description>
                         <code class="text-xs"
-                            >Inertia::once(...)->until(now()->addSeconds(5))</code
+                            >inertia::once(..).until(5.seconds())</code
                         >. Remembered for 5 seconds, then re-evaluated on the
                         next visit.
                     </template>
@@ -245,7 +244,7 @@ const otherPage = () => (props.page === 1 ? 2 : 1);
                 <FeatureCard title=".as('key')">
                     <template #description>
                         <code class="text-xs"
-                            >Inertia::once(...)->as('shared-once-key')</code
+                            >inertia::once(..).once_as("shared-once-key")</code
                         >. Custom storage key for cross-page sharing.
                     </template>
                     <div class="space-y-3">
@@ -275,24 +274,24 @@ const otherPage = () => (props.page === 1 ? 2 : 1);
                 <!-- API Reference -->
                 <FeatureCard info-card title="Fluent API">
                     <div class="space-y-3 text-xs">
-                        <CodeBlock
-                            code="
+                        <CodeBlock>
+                            <textarea>
                             // Basic once prop
-                            Inertia::once(fn () => ...);
+                            inertia::once(async || ..)
 
                             // Always re-evaluate
-                            Inertia::once(fn () => ...)->fresh();
+                            inertia::once(async || ..).fresh()
 
                             // Expire after 5s
-                            Inertia::once(fn () => ...)->until(now()->addSeconds(5));
+                            inertia::once(async || ..).until(5.seconds())
 
                             // Custom cache key
-                            Inertia::once(fn () => ...)->as('key');
+                            inertia::once(async || ..).once_as("key")
 
-                            // Shared once prop
-                            Inertia::shareOnce('key', value);
-                        "
-                        />
+                            // Shared once prop, in HandleInertiaRequests::share
+                            props! { plans => inertia::once(async || ..) }
+                            </textarea>
+                        </CodeBlock>
                     </div>
                 </FeatureCard>
             </div>

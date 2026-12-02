@@ -5,7 +5,7 @@ declare const __PROJECT_ROOT__: string | undefined;
 
 const props = defineProps<{
     docs?: string;
-    controller?: string;
+    handler?: string;
 }>();
 
 const page = usePage();
@@ -19,7 +19,11 @@ function url(path: string) {
         return `vscode://file/${__PROJECT_ROOT__}/${file}${line ? `:${line}` : ''}`;
     }
 
-    return `https://github.com/inertiajs/demo-v3/blob/main/${path}`;
+    const repository =
+        import.meta.env.VITE_SOURCE_URL ??
+        'https://github.com/gcavanunez/laravel-rust-inertia-demo/blob/main';
+
+    return `${repository}/${path}`;
 }
 
 const links = [
@@ -31,10 +35,10 @@ const links = [
           }
         : null,
     { label: 'Vue page', href: url(componentPath), external: !isLocal },
-    props.controller
+    props.handler
         ? {
-              label: 'Controller',
-              href: url(props.controller),
+              label: 'Rust handler',
+              href: url(props.handler),
               external: !isLocal,
           }
         : null,

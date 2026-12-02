@@ -9,5 +9,8 @@ pub async fn show(request: Request) -> Page {
         task::sleep(1.seconds()).await;
     }
 
-    inertia::render("Features/Navigation/AsyncRequests", props! { timestamp => clock::date_time() })
+    inertia::render(
+        "Features/Navigation/AsyncRequests",
+        props! { timestamp => clock::date_time() },
+    )
 }

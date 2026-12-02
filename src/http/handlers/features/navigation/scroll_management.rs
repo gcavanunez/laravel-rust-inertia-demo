@@ -6,9 +6,30 @@ use serde_json::json;
 use crate::support::clock;
 
 const WORDS: [&str; 24] = [
-    "lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit", "sed", "do", "eiusmod",
-    "tempor", "incididunt", "ut", "labore", "et", "dolore", "magna", "aliqua", "enim", "minim", "veniam",
-    "quis", "nostrud",
+    "lorem",
+    "ipsum",
+    "dolor",
+    "sit",
+    "amet",
+    "consectetur",
+    "adipiscing",
+    "elit",
+    "sed",
+    "do",
+    "eiusmod",
+    "tempor",
+    "incididunt",
+    "ut",
+    "labore",
+    "et",
+    "dolore",
+    "magna",
+    "aliqua",
+    "enim",
+    "minim",
+    "veniam",
+    "quis",
+    "nostrud",
 ];
 
 pub async fn show() -> Page {
@@ -16,10 +37,13 @@ pub async fn show() -> Page {
         .map(|id| json!({ "id": id, "title": format!("Item #{id}"), "description": sentence() }))
         .collect();
 
-    inertia::render("Features/Navigation/ScrollManagement", props! {
-        timestamp => clock::date_time(),
-        items,
-    })
+    inertia::render(
+        "Features/Navigation/ScrollManagement",
+        props! {
+            timestamp => clock::date_time(),
+            items,
+        },
+    )
 }
 
 fn sentence() -> String {

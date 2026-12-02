@@ -31,7 +31,7 @@ const items = Array.from({ length: 30 }, (_, i) => ({
             <FeatureHeader
                 title="Preserve Scroll"
                 docs="advanced/scroll-management#scroll-preservation"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L33"
+                handler="src/http/handlers/features/navigation/preserve_scroll.rs"
             >
                 Scroll position management. Scroll down, then click a reload
                 button to see the difference.

@@ -25,10 +25,7 @@ pub async fn reset() -> laravel::Result<()> {
         LiveReaction::query().delete().await?;
         LiveTick::query().delete().await?;
 
-        User::query()
-            .filter(User::email.ne(User::DEMO_EMAIL))
-            .delete()
-            .await?;
+        User::query().filter(User::email.ne(User::DEMO_EMAIL)).delete().await?;
 
         seeders::demo_data().await
     })

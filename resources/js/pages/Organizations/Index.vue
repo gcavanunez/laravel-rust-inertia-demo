@@ -6,26 +6,13 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import organizationRoutes from '@/wayfinder/routes/organizations';
-import type { App, Inertia } from '@/wayfinder/types';
+import organizationRoutes from '@/wayfinder/organizations';
+import type { Organization, Paginator } from '@/types';
 
-type Paginated<T> = {
-    data: T[];
-    meta: {
-        links: { url: string | null; label: string; active: boolean }[];
-    };
-};
-
-const props = defineProps<
-    Omit<Inertia.Pages.Organizations.Index, 'organizations' | 'filters'> & {
-        organizations: Paginated<
-            Pick<App.Models.Organization, 'id' | 'name'> & {
-                contacts_count: number;
-            }
-        >;
-        filters: { search: string };
-    }
->();
+const props = defineProps<{
+    organizations: Paginator<Organization & { contacts_count: number }>;
+    filters: { search: string };
+}>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'CRM' },
@@ -98,11 +85,11 @@ watch(search, (value) => {
 
             <!-- Pagination Links -->
             <div
-                v-if="props.organizations.meta.links.length > 3"
+                v-if="props.organizations.links.length > 3"
                 class="flex items-center justify-center gap-1"
             >
                 <template
-                    v-for="link in props.organizations.meta.links"
+                    v-for="link in props.organizations.links"
                     :key="link.label"
                 >
                     <Link

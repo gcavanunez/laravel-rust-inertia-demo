@@ -56,7 +56,7 @@ function manualVisit(method: string) {
             <FeatureHeader
                 title="Links & Methods"
                 docs="the-basics/links"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L13"
+                handler="src/http/handlers/features/navigation/links.rs"
             >
                 The &lt;Link&gt; component and programmatic router visits.
             </FeatureHeader>

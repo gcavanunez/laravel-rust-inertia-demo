@@ -111,8 +111,14 @@ fn navigation_routes(route: &mut Router) {
         "/url-fragments/redirect-hash",
         navigation::url_fragments::redirect_hash::show,
     );
-    route.get("/url-fragments/preserve-target", navigation::url_fragments::preserve_target::show);
-    route.get("/url-fragments/preserve-redirect", navigation::url_fragments::preserve_redirect::show);
+    route.get(
+        "/url-fragments/preserve-target",
+        navigation::url_fragments::preserve_target::show,
+    );
+    route.get(
+        "/url-fragments/preserve-redirect",
+        navigation::url_fragments::preserve_redirect::show,
+    );
 }
 
 fn data_loading_routes(route: &mut Router) {
@@ -156,7 +162,10 @@ fn state_routes(route: &mut Router) {
 
 fn layout_routes(route: &mut Router) {
     route.inertia("/persistent-layouts", "Features/Layouts/PersistentLayouts");
-    route.inertia("/persistent-layouts/page-2", "Features/Layouts/PersistentLayoutsPageTwo");
+    route.inertia(
+        "/persistent-layouts/page-2",
+        "Features/Layouts/PersistentLayoutsPageTwo",
+    );
     route.inertia("/nested-layouts", "Features/Layouts/NestedLayouts");
     route.inertia("/head", "Features/Layouts/Head");
     route.inertia("/layout-props", "Features/Layouts/LayoutProps");

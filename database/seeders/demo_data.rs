@@ -13,19 +13,9 @@ pub async fn demo_data() -> laravel::Result<()> {
 
     let organizations = Organization::factory().count(15).create().await?;
 
-    let mut contacts = Contact::factory()
-        .count(75)
-        .recycle(&organizations)
-        .create()
-        .await?;
+    let mut contacts = Contact::factory().count(75).recycle(&organizations).create().await?;
 
-    contacts.extend(
-        Contact::factory()
-            .without_organization()
-            .count(25)
-            .create()
-            .await?,
-    );
+    contacts.extend(Contact::factory().without_organization().count(25).create().await?);
 
     for (contact, count) in pick_contacts_for_notes(&contacts) {
         Note::factory()

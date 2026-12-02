@@ -14,14 +14,17 @@ pub async fn show() -> laravel::Result<Page> {
         .get()
         .await?;
 
-    Ok(inertia::render("Crm/Dashboard", props! {
-        totalContacts => inertia::defer(async || Contact::query().count().await),
-        totalOrganizations => inertia::defer(async || Organization::query().count().await),
-        recentNotesCount => inertia::defer(async || {
-            let week_ago = laravel::now().minus(7.days()).timestamp();
+    Ok(inertia::render(
+        "Crm/Dashboard",
+        props! {
+            totalContacts => inertia::defer(async || Contact::query().count().await),
+            totalOrganizations => inertia::defer(async || Organization::query().count().await),
+            recentNotesCount => inertia::defer(async || {
+                let week_ago = laravel::now().minus(7.days()).timestamp();
 
-            Note::query().filter(Note::created_at.ge(week_ago)).count().await
-        }),
-        recentActivity => recent_activity,
-    }))
+                Note::query().filter(Note::created_at.ge(week_ago)).count().await
+            }),
+            recentActivity => recent_activity,
+        },
+    ))
 }

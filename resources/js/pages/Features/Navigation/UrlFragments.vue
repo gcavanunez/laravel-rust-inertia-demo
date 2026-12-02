@@ -45,7 +45,7 @@ function preserveFragmentVisit() {
             <FeatureHeader
                 title="URL Fragments"
                 docs="the-basics/redirects#preserving-fragments"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L147"
+                handler="src/http/handlers/features/navigation/url_fragments.rs"
             >
                 Hash fragment support in redirects. Server-directed fragments
                 and client-side fragment preservation.
@@ -200,20 +200,20 @@ return redirect('/target')
                     <div class="grid gap-3 sm:grid-cols-3">
                         <CodeBlock
                             title="Hash Redirect (server)"
-                            code="// Standard Laravel redirect
-return redirect('/page#hash');
+                            code='// A redirect with a fragment
+Redirect::to("/page#hash")
 
-// Middleware auto-detects hash
-// and navigates to the URL
-// with the fragment intact"
+// The Inertia middleware turns it
+// into a 409 so the client keeps
+// the fragment intact'
                         />
                         <CodeBlock
                             title="preserveFragment (server)"
-                            code="return redirect('/target')
-    ->preserveFragment();
+                            code="inertia::preserve_fragment()?;
 
-// Stores flag in session
-// Target page includes
+redirect!(preserve_target::show)
+
+// The target page includes
 // preserveFragment: true"
                         />
                         <CodeBlock

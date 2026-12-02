@@ -36,7 +36,7 @@ import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { getInitials } from '@/composables/useInitials';
 import { toUrl } from '@/lib/utils';
 import type { BreadcrumbItem, NavItem } from '@/types';
-import { dashboard } from '@/wayfinder/routes';
+import { show as dashboard } from '@/wayfinder/dashboard';
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];

@@ -36,7 +36,7 @@ function log(message: string) {
             <FeatureHeader
                 title="Partial Reloads"
                 docs="data-props/partial-reloads"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L39"
+                handler="src/http/handlers/features/data_loading/partial_reloads.rs"
             >
                 Selectively reload specific props using
                 <code class="text-xs">only</code> and

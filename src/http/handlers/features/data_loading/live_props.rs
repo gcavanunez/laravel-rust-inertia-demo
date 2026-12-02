@@ -19,26 +19,29 @@ pub async fn show(session: Session) -> laravel::Result<Page> {
     let visitor = visitor(&session);
     let channel = || Channel::public("live-props");
 
-    Ok(inertia::render("Features/DataLoading/LiveProps", props! {
-        visitor => &visitor,
-        votes => inertia::lazy(async || votes().await)
+    Ok(inertia::render(
+        "Features/DataLoading/LiveProps",
+        props! {
+            visitor => &visitor,
+            votes => inertia::lazy(async || votes().await)
+                .live(inertia::on_channel::<VoteCast>(channel()?)),
+            // Resolved for each visitor, which is why it refreshes rather than travelling with the event...
+            yourVote => inertia::lazy(async move || {
+                LiveVote::query()
+                    .filter(LiveVote::visitor.eq(visitor))
+                    .value(LiveVote::framework)
+                    .await
+            })
             .live(inertia::on_channel::<VoteCast>(channel()?)),
-        // Resolved for each visitor, which is why it refreshes rather than travelling with the event...
-        yourVote => inertia::lazy(async move || {
-            LiveVote::query()
-                .filter(LiveVote::visitor.eq(visitor))
-                .value(LiveVote::framework)
-                .await
-        })
-        .live(inertia::on_channel::<VoteCast>(channel()?)),
-        reactions => inertia::lazy(async || reactions().await)
-            .live(inertia::on_channel::<ReactionAdded>(channel()?)),
-        ticks => inertia::lazy(async || LiveTick::query().count().await)
-            .live(inertia::on_channel::<CounterTicked>(channel()?)),
-        slowTicks => inertia::lazy(async || LiveTick::query().count().await)
-            .live(inertia::on_channel::<CounterTicked>(channel()?))
-            .throttle(3.seconds()),
-    }))
+            reactions => inertia::lazy(async || reactions().await)
+                .live(inertia::on_channel::<ReactionAdded>(channel()?)),
+            ticks => inertia::lazy(async || LiveTick::query().count().await)
+                .live(inertia::on_channel::<CounterTicked>(channel()?)),
+            slowTicks => inertia::lazy(async || LiveTick::query().count().await)
+                .live(inertia::on_channel::<CounterTicked>(channel()?))
+                .throttle(3.seconds()),
+        },
+    ))
 }
 
 /// Everyone shares the demo login, so each browser session is its own visitor.

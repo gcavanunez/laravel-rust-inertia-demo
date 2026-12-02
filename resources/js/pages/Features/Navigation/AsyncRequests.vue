@@ -98,7 +98,7 @@ function cancelRequest() {
             <FeatureHeader
                 title="Async Requests"
                 docs="the-basics/manual-visits"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L58"
+                handler="src/http/handlers/features/navigation/async_requests.rs"
             >
                 Request queuing behavior. Sync (default) vs async concurrent
                 requests.

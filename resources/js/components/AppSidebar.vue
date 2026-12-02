@@ -28,7 +28,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { type NavItem, type NavSection as NavSectionType } from '@/types';
-import { dashboard } from '@/wayfinder/routes';
+import { show as dashboard } from '@/wayfinder/dashboard';
 import AppLogo from './AppLogo.vue';
 
 const crmNavItems: NavItem[] = [

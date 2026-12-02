@@ -30,7 +30,10 @@ pub async fn index(Query(filters): Query<OrganizationFilters>) -> laravel::Resul
         .await?
         .with_query_string();
 
-    Ok(inertia::render("Organizations/Index", props! { organizations, filters }))
+    Ok(inertia::render(
+        "Organizations/Index",
+        props! { organizations, filters },
+    ))
 }
 
 pub async fn show(mut organization: Organization) -> laravel::Result<Page> {
@@ -38,18 +41,21 @@ pub async fn show(mut organization: Organization) -> laravel::Result<Page> {
 
     let organization_id = organization.id;
 
-    Ok(inertia::render("Organizations/Show", props! {
-        organization,
-        contacts => inertia::scroll_with(async move || {
-            Contact::query()
-                .filter(Contact::organization_id.eq(organization_id))
-                .order_by(Contact::first_name)
-                .order_by(Contact::last_name)
-                .order_by(Contact::id)
-                .cursor_paginate(15)
-                .await
-        }),
-    }))
+    Ok(inertia::render(
+        "Organizations/Show",
+        props! {
+            organization,
+            contacts => inertia::scroll_with(async move || {
+                Contact::query()
+                    .filter(Contact::organization_id.eq(organization_id))
+                    .order_by(Contact::first_name)
+                    .order_by(Contact::last_name)
+                    .order_by(Contact::id)
+                    .cursor_paginate(15)
+                    .await
+            }),
+        },
+    ))
 }
 
 pub async fn update(

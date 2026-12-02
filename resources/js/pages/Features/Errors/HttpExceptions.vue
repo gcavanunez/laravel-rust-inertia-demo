@@ -8,12 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import {
-    httpException403,
-    httpException404,
-    httpException500,
-    httpExceptionUnhandled,
-} from '@/wayfinder/App/Http/Controllers/Feature/NetworkErrorController';
+import { show as httpException } from '@/wayfinder/features/errors/http_exceptions';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Error Handling' },
@@ -49,7 +44,7 @@ function toggleIntercept() {
 
 function triggerUnhandledError() {
     router.get(
-        httpExceptionUnhandled.url(),
+        httpException.url('unhandled'),
         {},
         {
             preserveScroll: true,
@@ -77,10 +72,11 @@ onUnmounted(() => {
             <FeatureHeader
                 title="HTTP Exceptions"
                 docs="advanced/error-handling"
-                controller="app/Http/Controllers/Feature/NetworkErrorController.php#L10"
+                handler="src/http/handlers/features/errors/http_exceptions.rs"
             >
-                Errors handled by
-                <code class="text-xs">handleExceptionsUsing()</code> render as
+                Errors handled by the
+                <code class="text-xs">error_page()</code> hook on
+                <code class="text-xs">HandleInertiaRequests</code> render as
                 full Inertia pages. Unhandled errors can be intercepted
                 client-side with <code class="text-xs">onHttpException</code>.
             </FeatureHeader>
@@ -88,21 +84,21 @@ onUnmounted(() => {
             <div class="grid gap-6 lg:grid-cols-2">
                 <FeatureCard
                     title="Server-Handled Errors"
-                    description="These status codes are handled by handleExceptionsUsing() and render the ErrorPage component. Use your browser's back button to return."
+                    description="These status codes are handled by the error_page() hook on HandleInertiaRequests and render the ErrorPage component. Use your browser's back button to return."
                 >
                     <div class="flex flex-wrap gap-2">
                         <Button as-child variant="outline" size="sm">
-                            <Link :href="httpException403.url()">
+                            <Link :href="httpException.url('403')">
                                 403 Forbidden
                             </Link>
                         </Button>
                         <Button as-child variant="outline" size="sm">
-                            <Link :href="httpException404.url()">
+                            <Link :href="httpException.url('404')">
                                 404 Not Found
                             </Link>
                         </Button>
                         <Button as-child variant="destructive" size="sm">
-                            <Link :href="httpException500.url()">
+                            <Link :href="httpException.url('500')">
                                 500 Server Error
                             </Link>
                         </Button>
@@ -179,13 +175,12 @@ onUnmounted(() => {
                     <div class="grid gap-3 sm:grid-cols-2">
                         <CodeBlock
                             title="Server-side (handled):"
-                            code="Inertia::handleExceptionsUsing(function (ExceptionResponse $response) {
-  if (in_array($response->statusCode(), [403, 404, 419, 429, 500, 503])) {
-    return $response->render('ErrorPage', [
-      'status' => $response->statusCode(),
-    ])->withSharedData();
-  }
-});"
+                            code='// src/http/middleware/handle_inertia_requests.rs
+impl inertia::Middleware for HandleInertiaRequests {
+    fn error_page(&amp;self) -> Option&lt;&amp;str&gt; {
+        Some("ErrorPage")
+    }
+}'
                         />
                         <CodeBlock
                             title="Client-side (intercepted):"

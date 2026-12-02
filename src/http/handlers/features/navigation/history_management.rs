@@ -10,10 +10,13 @@ pub struct HistoryQuery {
 }
 
 pub async fn show(Query(query): Query<HistoryQuery>) -> Page {
-    inertia::render("Features/Navigation/HistoryManagement", props! {
-        visit => query.visit,
-        timestamp => clock::date_time(),
-    })
+    inertia::render(
+        "Features/Navigation/HistoryManagement",
+        props! {
+            visit => query.visit,
+            timestamp => clock::date_time(),
+        },
+    )
 }
 
 pub async fn store() -> Redirect {

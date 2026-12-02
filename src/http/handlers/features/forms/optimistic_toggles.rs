@@ -24,7 +24,10 @@ pub async fn store(
         invalid!(contact => "Simulated validation error for optimistic update rollback demo.");
     }
 
-    update!(contact { is_favorite: !contact.is_favorite }).await?;
+    update!(contact {
+        is_favorite: !contact.is_favorite
+    })
+    .await?;
 
     let message = if contact.is_favorite {
         "Added to favorites."

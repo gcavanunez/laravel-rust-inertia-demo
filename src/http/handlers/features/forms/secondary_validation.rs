@@ -11,5 +11,7 @@ pub struct Post {
 }
 
 pub async fn store(inertia: Inertia, Valid(_post): Valid<Post>) -> HttpResponse {
-    inertia.flash("message", "Secondary form submitted successfully!").back()
+    inertia
+        .flash("message", "Secondary form submitted successfully!")
+        .back()
 }

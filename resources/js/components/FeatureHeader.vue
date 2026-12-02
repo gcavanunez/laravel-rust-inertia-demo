@@ -4,7 +4,7 @@ import SourceLinks from '@/components/SourceLinks.vue';
 defineProps<{
     title: string;
     docs?: string;
-    controller?: string;
+    handler?: string;
 }>();
 </script>
 
@@ -14,6 +14,6 @@ defineProps<{
         <p class="text-muted-foreground">
             <slot />
         </p>
-        <SourceLinks :docs="docs" :controller="controller" />
+        <SourceLinks :docs="docs" :handler="handler" />
     </div>
 </template>

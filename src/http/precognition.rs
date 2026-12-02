@@ -71,7 +71,13 @@ fn failure(errors: Map<String, Value>) -> Response {
         .cloned()
         .unwrap_or_default();
 
-    precognitive((StatusCode::UNPROCESSABLE_ENTITY, Json(json!({ "message": message, "errors": errors }))).into_response())
+    precognitive(
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Json(json!({ "message": message, "errors": errors })),
+        )
+            .into_response(),
+    )
 }
 
 fn precognitive(response: Response) -> Response {

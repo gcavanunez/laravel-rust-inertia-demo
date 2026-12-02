@@ -4,7 +4,7 @@ import { RotateCcw } from '@lucide/vue';
 import { ref, watch } from 'vue';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { dashboard } from '@/wayfinder/routes';
+import { show as dashboard } from '@/wayfinder/dashboard';
 
 const page = usePage();
 const wasReset = ref(false);

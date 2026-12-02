@@ -14,13 +14,16 @@ pub struct Delay {
 pub async fn show(Query(Delay { delay }): Query<Delay>) -> Page {
     task::sleep(delay.clamp(0, 5).seconds()).await;
 
-    inertia::render("Features/Navigation/InstantVisitTarget", props! {
-        greeting => "Hello from the server!",
-        serverTimestamp => clock::date_time(),
-        items => json!([
-            { "id": 1, "name": "Server Item A" },
-            { "id": 2, "name": "Server Item B" },
-            { "id": 3, "name": "Server Item C" },
-        ]),
-    })
+    inertia::render(
+        "Features/Navigation/InstantVisitTarget",
+        props! {
+            greeting => "Hello from the server!",
+            serverTimestamp => clock::date_time(),
+            items => json!([
+                { "id": 1, "name": "Server Item A" },
+                { "id": 2, "name": "Server Item B" },
+                { "id": 3, "name": "Server Item C" },
+            ]),
+        },
+    )
 }

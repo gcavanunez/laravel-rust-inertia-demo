@@ -75,7 +75,7 @@ function reload() {
             <FeatureHeader
                 title="Location Event"
                 docs="advanced/events#the-location-event"
-                controller="app/Http/Controllers/Feature/EventController.php#L54"
+                handler="src/http/handlers/features/events/deploys.rs"
             >
                 The cancelable <code class="text-xs">location</code> event fires
                 before Inertia forces a full-page visit. Cancel it to intercept
@@ -94,26 +94,28 @@ function reload() {
                         <p class="text-xs text-muted-foreground">
                             The asset version usually changes on its own after a
                             deploy, since Inertia derives it from your compiled
-                            assets. Here we set it by hand with
-                            <code class="text-xs"
-                                >Inertia::version('new-asset-version-hash')</code
-                            >
+                            assets. Here the handler answers with a
+                            <code class="text-xs">409</code> that reports
+                            <code class="text-xs">new-asset-version-hash</code>
                             to fake a deploy. The stale version triggers a
                             reload, which our listener cancels in favor of the
                             banner above.
                         </p>
 
-                        <CodeBlock
-                            title="Server (EventController):"
-                            code="
-                                public function deployNewVersion(): RedirectResponse
-                                {
-                                    Inertia::version('new-asset-version-hash');
-
-                                    return back();
+                        <CodeBlock title="Server (events/deploys.rs):">
+                            <textarea>
+                                pub async fn show(request: Request) -> Response {
+                                    (
+                                        StatusCode::CONFLICT,
+                                        [
+                                            ("x-inertia-location", request.full_url()),
+                                            ("x-inertia-version", NEW_VERSION.to_owned()),
+                                        ],
+                                    )
+                                        .into_response()
                                 }
-                            "
-                        />
+                            </textarea>
+                        </CodeBlock>
                     </div>
                 </FeatureCard>
 
@@ -137,7 +139,7 @@ function reload() {
                         <code class="text-xs">true</code> for asset version
                         mismatches and <code class="text-xs">false</code> for
                         explicit
-                        <code class="text-xs">Inertia::location()</code>
+                        <code class="text-xs">inertia::location()</code>
                         redirects. Background requests (<code class="text-xs"
                             >router.reload()</code
                         >, polling) no longer force a reload on version change;

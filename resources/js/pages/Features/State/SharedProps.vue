@@ -21,7 +21,7 @@ const breadcrumbs: BreadcrumbItem[] = [
             <FeatureHeader
                 title="Shared Props"
                 docs="data-props/shared-data"
-                controller="app/Http/Controllers/Feature/StateController.php#L42"
+                handler="src/http/middleware/handle_inertia_requests.rs"
             >
                 Global data shared across all pages via
                 <code class="text-xs">HandleInertiaRequests</code> middleware.
@@ -120,22 +120,23 @@ const breadcrumbs: BreadcrumbItem[] = [
                     title="Server Configuration"
                     description="How shared props are defined in the HandleInertiaRequests middleware."
                 >
-                    <CodeBlock
-                        code="// app/Http/Middleware/HandleInertiaRequests.php
+                    <CodeBlock>
+                        <textarea>
+                        // src/http/middleware/handle_inertia_requests.rs
 
-public function share(Request $request): array
-{
-    return [
-        ...parent::share($request),
-        'name' => config('app.name'),
-        'auth' => [
-            'user' => $request->user(),
-        ],
-        'sidebarOpen' => ! $request->hasCookie('sidebar_state')
-            || $request->cookie('sidebar_state') === 'true',
-    ];
-}"
-                    />
+                        async fn share(&self, request: &Request) -> laravel::Result<Props> {
+                            let user: Option<User> = request.user().await?;
+
+                            Ok(props! {
+                                name => laravel::config().app.name.clone(),
+                                auth => json!({ "user": user }),
+                                sidebarOpen => request
+                                    .cookie("sidebar_state")
+                                    .is_none_or(|state| state == "true"),
+                            })
+                        }
+                        </textarea>
+                    </CodeBlock>
                 </FeatureCard>
             </div>
         </div>

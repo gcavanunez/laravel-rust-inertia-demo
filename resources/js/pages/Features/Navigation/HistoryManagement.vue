@@ -42,7 +42,7 @@ function visitReplace() {
             <FeatureHeader
                 title="History Management"
                 docs="the-basics/manual-visits#browser-history"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L45"
+                handler="src/http/handlers/features/navigation/history_management.rs"
             >
                 Control how visits affect the browser history stack.
             </FeatureHeader>

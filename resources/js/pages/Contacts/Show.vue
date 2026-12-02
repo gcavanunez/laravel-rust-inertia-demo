@@ -13,14 +13,13 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import contacts from '@/wayfinder/routes/contacts';
-import type { App, Inertia } from '@/wayfinder/types';
+import contacts from '@/wayfinder/contacts';
+import type { Contact, Note } from '@/types';
 
-const props = defineProps<
-    Omit<Inertia.Pages.Contacts.Show, 'notes'> & {
-        notes?: App.Models.Note[];
-    }
->();
+const props = defineProps<{
+    contact: Contact;
+    notes?: Note[];
+}>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'CRM' },
@@ -30,12 +29,12 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 function toggleFavorite() {
     router.post(
-        contacts.favorite(props.contact.id).url,
+        contacts.favorite.store(props.contact.id).url,
         {},
         {
             preserveScroll: true,
             optimistic: (currentProps: Record<string, unknown>) => {
-                const contact = currentProps.contact as App.Models.Contact;
+                const contact = currentProps.contact as Contact;
                 return {
                     contact: { ...contact, is_favorite: !contact.is_favorite },
                 };

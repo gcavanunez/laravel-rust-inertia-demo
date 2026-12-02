@@ -16,7 +16,11 @@ pub struct Reaction {
 pub async fn store(session: Session, Valid(input): Valid<Reaction>) -> laravel::Result<NoContent> {
     let visitor = visitor(&session);
 
-    create!(LiveReaction { visitor: &visitor, reaction: &input.reaction }).await?;
+    create!(LiveReaction {
+        visitor: &visitor,
+        reaction: &input.reaction
+    })
+    .await?;
 
     let reactions = reactions()
         .await?
@@ -24,9 +28,13 @@ pub async fn store(session: Session, Valid(input): Valid<Reaction>) -> laravel::
         .map(|(reaction, count)| (reaction, count.as_i64().unwrap_or_default()))
         .collect();
 
-    ReactionAdded { visitor, reaction: input.reaction, reactions }
-        .dispatch()
-        .await?;
+    ReactionAdded {
+        visitor,
+        reaction: input.reaction,
+        reactions,
+    }
+    .dispatch()
+    .await?;
 
     Ok(NoContent)
 }

@@ -42,35 +42,38 @@ pub async fn show(request: Request) -> laravel::Result<Page> {
 
     let (for_contacts, for_matches) = (filters.clone(), filters.clone());
 
-    Ok(inertia::render("Features/Navigation/QueryVisits", props! {
-        filters => json!({
-            "search": filters.search.clone().unwrap_or_default(),
-            "organizations": filters.organizations,
-            "favorites": filters.favorites,
-        }),
-        organizations,
-        contacts => inertia::lazy(async move || {
-            let contacts = matching(&for_contacts)
-                .with(Contact::organization)
-                .order_by(Contact::last_name)
-                .limit(8)
-                .get()
-                .await?;
+    Ok(inertia::render(
+        "Features/Navigation/QueryVisits",
+        props! {
+            filters => json!({
+                "search": filters.search.clone().unwrap_or_default(),
+                "organizations": filters.organizations,
+                "favorites": filters.favorites,
+            }),
+            organizations,
+            contacts => inertia::lazy(async move || {
+                let contacts = matching(&for_contacts)
+                    .with(Contact::organization)
+                    .order_by(Contact::last_name)
+                    .limit(8)
+                    .get()
+                    .await?;
 
-            Ok::<_, laravel::Error>(contacts.iter().map(|contact| json!({
-                "id": contact.id,
-                "name": contact.name(),
-                "organization": contact.organization.as_ref().map(|organization| &organization.name),
-                "isFavorite": contact.is_favorite,
-            })).collect::<Vec<_>>())
-        }),
-        matches => inertia::defer(async move || matching(&for_matches).count().await),
-        lastRequest => inertia::lazy(async move || json!({
-            "method": method,
-            "body": body,
-            "at": laravel::now().format("%H:%M:%S%.3f").to_string(),
-        })),
-    }))
+                Ok::<_, laravel::Error>(contacts.iter().map(|contact| json!({
+                    "id": contact.id,
+                    "name": contact.name(),
+                    "organization": contact.organization.as_ref().map(|organization| &organization.name),
+                    "isFavorite": contact.is_favorite,
+                })).collect::<Vec<_>>())
+            }),
+            matches => inertia::defer(async move || matching(&for_matches).count().await),
+            lastRequest => inertia::lazy(async move || json!({
+                "method": method,
+                "body": body,
+                "at": laravel::now().format("%H:%M:%S%.3f").to_string(),
+            })),
+        },
+    ))
 }
 
 fn matching(filters: &Filters) -> Builder<Contact> {

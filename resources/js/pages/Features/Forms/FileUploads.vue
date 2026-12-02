@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { submitFileUploads } from '@/wayfinder/App/Http/Controllers/Feature/FormController';
+import { store as submitFileUploads } from '@/wayfinder/features/forms/file_uploads';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -63,7 +63,7 @@ function formatFileSize(bytes: number): string {
             <FeatureHeader
                 title="File Uploads"
                 docs="the-basics/file-uploads"
-                controller="app/Http/Controllers/Feature/FormController.php#L42"
+                handler="src/http/handlers/features/forms/file_uploads.rs"
             >
                 File upload handling with progress tracking using useForm.
             </FeatureHeader>

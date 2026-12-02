@@ -7,10 +7,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import contacts from '@/wayfinder/routes/contacts';
-import type { Inertia } from '@/wayfinder/types';
+import contacts from '@/wayfinder/contacts';
+import type { Organization } from '@/types';
 
-defineProps<Inertia.Pages.Contacts.Create>();
+defineProps<{
+    organizations: Organization[];
+}>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'CRM' },

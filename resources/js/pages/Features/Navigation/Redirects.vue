@@ -48,7 +48,7 @@ router.on('success', () => {
             <FeatureHeader
                 title="Redirects"
                 docs="the-basics/redirects"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L111"
+                handler="src/http/handlers/features/navigation/redirects.rs"
             >
                 Server-side redirect patterns in Inertia. All redirects from
                 PUT, PATCH, and DELETE are automatically converted to 303
@@ -81,13 +81,13 @@ router.on('success', () => {
                 </FeatureCard>
 
                 <FeatureCard
-                    title="redirect()->back()"
+                    title="Redirect::back()"
                     description="The most common pattern. Redirects back to the previous page after processing a form or action."
                 >
                     <div class="space-y-3">
                         <p class="text-xs text-muted-foreground">
                             Uses
-                            <code>Inertia::flash('message', ...)->back()</code>
+                            <code>inertia.flash("message", ..).back()</code>
                             to redirect back with flash data.
                         </p>
                         <Button
@@ -107,17 +107,15 @@ router.on('success', () => {
                 </FeatureCard>
 
                 <FeatureCard
-                    title="to_route()"
+                    title="redirect!()"
                     description="Redirect to a specific named route. Commonly used after creating or updating a resource."
                 >
                     <div class="space-y-3">
                         <p class="text-xs text-muted-foreground">
                             Uses
-                            <code>Inertia::flash(...)</code>
+                            <code>inertia::flash(..)</code>
                             then
-                            <code
-                                >to_route('features.navigation.redirects')</code
-                            >
+                            <code>redirect!(redirects::show)</code>
                             to redirect to a named route.
                         </p>
                         <Button
@@ -135,7 +133,7 @@ router.on('success', () => {
                 </FeatureCard>
 
                 <FeatureCard
-                    title="Inertia::location()"
+                    title="inertia::location()"
                     description="External redirects that leave the Inertia app. Generates a 409 response with an X-Inertia-Location header."
                 >
                     <div class="space-y-3">

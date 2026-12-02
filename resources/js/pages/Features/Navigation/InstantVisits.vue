@@ -58,7 +58,7 @@ function visitWithCallbackProps() {
             <FeatureHeader
                 title="Instant Visits"
                 docs="the-basics/manual-visits#client-side-visits"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L79"
+                handler="src/http/handlers/features/navigation/instant_visits.rs"
             >
                 Navigate to a component instantly before the server responds
                 using <code class="text-xs">component</code> and

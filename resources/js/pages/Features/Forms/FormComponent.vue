@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { submitFormComponent } from '@/wayfinder/App/Http/Controllers/Feature/FormController';
+import { store as submitFormComponent } from '@/wayfinder/features/forms/form_component';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -32,7 +32,7 @@ const setDefaultsOnSuccess = ref(true);
             <FeatureHeader
                 title="Form Component"
                 docs="the-basics/forms#form-component"
-                controller="app/Http/Controllers/Feature/FormController.php#L32"
+                handler="src/http/handlers/features/forms/form_component.rs"
             >
                 Template-based &lt;Form&gt; component with slot props. No
                 useForm composable needed.

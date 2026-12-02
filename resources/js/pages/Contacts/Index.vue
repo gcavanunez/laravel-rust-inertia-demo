@@ -7,30 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import contactRoutes from '@/wayfinder/routes/contacts';
-import type { App, Inertia } from '@/wayfinder/types';
+import contactRoutes from '@/wayfinder/contacts';
+import type { Contact, CursorPaginator } from '@/types';
 
-type CursorPaginated<T> = {
-    data: T[];
-    next_cursor: string | null;
-    next_page_url: string | null;
-    prev_cursor: string | null;
-    prev_page_url: string | null;
-};
-
-const props = defineProps<
-    Omit<Inertia.Pages.Contacts.Index, 'contacts' | 'filters'> & {
-        contacts: CursorPaginated<
-            App.Models.Contact & {
-                organization?: Pick<
-                    App.Models.Organization,
-                    'id' | 'name'
-                > | null;
-            }
-        >;
-        filters: { search: string; favorite: boolean };
-    }
->();
+const props = defineProps<{
+    contacts: CursorPaginator<Contact>;
+    filters: { search: string; favorite: boolean };
+}>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'CRM' },

@@ -62,7 +62,7 @@ function pushWithPropCallback() {
             <FeatureHeader
                 title="Client-Side Visits"
                 docs="the-basics/manual-visits"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L103"
+                handler="src/http/handlers/features/navigation/manual_visits.rs"
             >
                 Client-side navigation using router.push() and router.replace().
                 Update the URL and props without a server request.

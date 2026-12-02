@@ -70,10 +70,10 @@ const latestContactTimestamp = computed(() => {
             <FeatureHeader
                 title="Prop Merging"
                 docs="data-props/merging-props"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L113"
+                handler="src/http/handlers/features/data_loading/prop_merging.rs"
             >
                 Server-side merge strategies with
-                <code class="text-xs">Inertia::merge()</code>. New items are
+                <code class="text-xs">inertia::merge()</code>. New items are
                 appended instead of replacing during partial reloads.
             </FeatureHeader>
 
@@ -86,7 +86,7 @@ const latestContactTimestamp = computed(() => {
                         >
                     </template>
                     <template #description>
-                        <code class="text-xs">Inertia::merge()</code> appends
+                        <code class="text-xs">inertia::merge()</code> appends
                         new items to the existing array on each partial reload.
                     </template>
                     <div class="space-y-3">
@@ -141,7 +141,7 @@ const latestContactTimestamp = computed(() => {
                     </template>
                     <template #description>
                         <code class="text-xs"
-                            >Inertia::merge([...])->prepend()</code
+                            >inertia::merge(..).prepend()</code
                         >
                         adds new items to the beginning of the array.
                     </template>
@@ -191,7 +191,7 @@ const latestContactTimestamp = computed(() => {
                     </template>
                     <template #description>
                         <code class="text-xs"
-                            >Inertia::merge([...])->matchOn('id')</code
+                            >inertia::merge(..).match_on("id")</code
                         >. New items are appended and existing items are updated
                         in place, all in a single merge.
                     </template>

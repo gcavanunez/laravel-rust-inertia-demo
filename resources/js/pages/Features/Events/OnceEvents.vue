@@ -75,7 +75,7 @@ onUnmounted(() => {
             <FeatureHeader
                 title="Inertia.once"
                 docs="advanced/events#registering-listeners"
-                controller="app/Http/Controllers/Feature/EventController.php#L22"
+                handler="src/http/handlers/features/events/once_events.rs"
             >
                 Listen to a router event exactly once with
                 <code class="text-xs">router.once()</code>. Listener

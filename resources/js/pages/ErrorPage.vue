@@ -4,8 +4,13 @@ import { computed } from 'vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 
 const props = defineProps<{
-    status: number;
+    error: {
+        status: number;
+        message: string;
+    };
 }>();
+
+const status = computed(() => props.error.status);
 
 const errors: Record<number, { title: string; description: string }> = {
     403: {
@@ -38,10 +43,10 @@ const errors: Record<number, { title: string; description: string }> = {
 
 const goBack = () => window.history.back();
 
-const error = computed(
+const details = computed(
     () =>
-        errors[props.status] ?? {
-            title: 'Error',
+        errors[status.value] ?? {
+            title: props.error.message || 'Error',
             description: 'An unexpected error occurred.',
         },
 );
@@ -51,7 +56,7 @@ const error = computed(
     <div
         class="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10"
     >
-        <Head :title="`${status} - ${error.title}`" />
+        <Head :title="`${status} - ${details.title}`" />
 
         <div class="flex flex-col items-center gap-6 text-center">
             <Link href="/" class="flex flex-col items-center gap-2 font-medium">
@@ -67,10 +72,10 @@ const error = computed(
             <div class="space-y-2">
                 <p class="text-7xl font-bold text-foreground">{{ status }}</p>
                 <h1 class="text-xl font-medium text-foreground">
-                    {{ error.title }}
+                    {{ details.title }}
                 </h1>
                 <p class="text-sm text-muted-foreground">
-                    {{ error.description }}
+                    {{ details.description }}
                 </p>
             </div>
 

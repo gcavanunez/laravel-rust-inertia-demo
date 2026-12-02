@@ -170,7 +170,7 @@ const modes: { value: PollMode; label: string; description: string }[] = [
             <FeatureHeader
                 title="Polling"
                 docs="data-props/polling"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L114"
+                handler="src/http/handlers/features/data_loading/polling.rs"
             >
                 Periodic data refreshing with
                 <code class="text-xs">usePoll()</code>. The

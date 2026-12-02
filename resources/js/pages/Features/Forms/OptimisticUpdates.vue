@@ -8,10 +8,10 @@ import FeatureHeader from '@/components/FeatureHeader.vue';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import type { App } from '@/wayfinder/types';
+import type { Contact } from '@/types';
 
 interface PageProps {
-    contacts: App.Models.Contact[];
+    contacts: Contact[];
 }
 
 const props = defineProps<PageProps>();
@@ -34,10 +34,7 @@ function log(message: string) {
 
 // router.optimistic() pattern
 function toggleFavoriteRouter(
-    contact: Pick<
-        App.Models.Contact,
-        'id' | 'first_name' | 'last_name' | 'is_favorite'
-    >,
+    contact: Pick<Contact, 'id' | 'first_name' | 'last_name' | 'is_favorite'>,
 ) {
     log(`[router.optimistic] Toggling ${contact.first_name}...`);
 
@@ -65,10 +62,7 @@ function toggleFavoriteRouter(
 const favoriteForm = useForm({ simulate_error: false });
 
 function toggleFavoriteUseForm(
-    contact: Pick<
-        App.Models.Contact,
-        'id' | 'first_name' | 'last_name' | 'is_favorite'
-    >,
+    contact: Pick<Contact, 'id' | 'first_name' | 'last_name' | 'is_favorite'>,
 ) {
     log(`[useForm.optimistic] Toggling ${contact.first_name}...`);
     favoriteForm.simulate_error = simulateError.value;
@@ -95,7 +89,7 @@ function toggleFavoriteUseForm(
             <FeatureHeader
                 title="Optimistic Updates"
                 docs="the-basics/optimistic-updates"
-                controller="app/Http/Controllers/Feature/FormController.php#L81"
+                handler="src/http/handlers/features/forms/optimistic_updates.rs"
             >
                 Instant UI feedback with automatic rollback on error. Toggle a
                 favorite and notice how the heart fills immediately while the
@@ -239,7 +233,7 @@ function toggleFavoriteUseForm(
                                 :optimistic="
                                     (currentProps) => ({
                                         contacts: (
-                                            currentProps.contacts as App.Models.Contact[]
+                                            currentProps.contacts as Contact[]
                                         ).map((c) =>
                                             c.id === contact.id
                                                 ? {

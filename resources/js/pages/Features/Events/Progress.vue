@@ -22,7 +22,7 @@ const breadcrumbs: BreadcrumbItem[] = [
             <FeatureHeader
                 title="Progress Bar"
                 docs="advanced/progress-indicators"
-                controller="app/Http/Controllers/Feature/EventController.php#L32"
+                handler="src/http/handlers/features/events/slow_progress.rs"
             >
                 Built-in progress indicator with configurable delay, color, and
                 spinner.

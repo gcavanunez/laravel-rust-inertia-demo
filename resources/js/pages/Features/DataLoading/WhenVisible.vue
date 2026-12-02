@@ -26,17 +26,17 @@ const breadcrumbs: BreadcrumbItem[] = [
             <FeatureHeader
                 title="When Visible"
                 docs="data-props/load-when-visible"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L70"
+                handler="src/http/handlers/features/data_loading/when_visible.rs"
             >
                 Viewport-triggered data loading using
-                <code class="text-xs">Inertia::optional()</code> +
+                <code class="text-xs">inertia::optional()</code> +
                 <code class="text-xs">&lt;WhenVisible&gt;</code>.
             </FeatureHeader>
 
             <FeatureCard title="How It Works">
                 <template #description>
                     Each section below uses
-                    <code class="text-xs">Inertia::optional()</code> on the
+                    <code class="text-xs">inertia::optional()</code> on the
                     server and
                     <code class="text-xs">&lt;WhenVisible&gt;</code> on the
                     client. Data is only fetched when the component scrolls into

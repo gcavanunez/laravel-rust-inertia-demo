@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { submitFormComponent } from '@/wayfinder/App/Http/Controllers/Feature/FormController';
+import { store as submitFormComponent } from '@/wayfinder/features/forms/form_component';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -24,7 +24,7 @@ const breadcrumbs: BreadcrumbItem[] = [
             <FeatureHeader
                 title="useFormContext"
                 docs="the-basics/forms#form-context"
-                controller="app/Http/Controllers/Feature/FormController.php#L90"
+                handler="src/http/handlers/features/forms/form_component.rs"
             >
                 Access parent <code class="text-xs">&lt;Form&gt;</code> state
                 from deeply nested child components. No prop drilling needed.

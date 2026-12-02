@@ -29,9 +29,7 @@ impl Contact {
     }
 
     pub fn matching(search: &str) -> Condition {
-        Contact::first_name.contains(search)
-            | Contact::last_name.contains(search)
-            | Contact::email.contains(search)
+        Contact::first_name.contains(search) | Contact::last_name.contains(search) | Contact::email.contains(search)
     }
 
     pub fn is_favorited() -> Condition {

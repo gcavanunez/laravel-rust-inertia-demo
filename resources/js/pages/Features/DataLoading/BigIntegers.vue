@@ -46,7 +46,7 @@ function submitOrderId() {
             <FeatureHeader
                 title="Big Integers"
                 docs="advanced/big-integers"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L234"
+                handler="src/http/handlers/features/data_loading/big_integers.rs"
             >
                 JavaScript rounds integers outside its safe range while parsing
                 JSON. With
@@ -86,19 +86,19 @@ function submitOrderId() {
                             </Button>
                         </div>
 
-                        <CodeBlock
-                            title="Controller:"
-                            code="
-                                return Inertia::render('Orders/Show', [
-                                    'orderId' => 900719925474099988,
-                                ])->preserveBigIntegers();
-                            "
-                        />
+                        <CodeBlock title="Handler:">
+                            <textarea>
+                                inertia::render("Orders/Show", props! {
+                                    orderId => 900_719_925_474_099_988_i64,
+                                })
+                                .preserve_big_integers(true)
+                            </textarea>
+                        </CodeBlock>
 
                         <p class="text-xs text-muted-foreground">
-                            You may also enable it for every response with the
-                            <code>preserve_big_integers</code> option in
-                            <code>config/inertia.php</code>.
+                            You may also enable it for every response with
+                            <code>config.preserve_big_integers(true)</code> in
+                            <code>HandleInertiaRequests::configure</code>.
                         </p>
                     </div>
                 </FeatureCard>
@@ -156,7 +156,7 @@ function submitOrderId() {
                 >
                     <template #description>
                         A <code class="text-xs">BigInt</code> submitted through
-                        the router is sent as its digits, so the controller
+                        the router is sent as its digits, so the Rust handler
                         receives the exact value.
                     </template>
                     <div class="space-y-4">
@@ -198,14 +198,17 @@ function submitOrderId() {
                                 "
                                 data-test="submit-client-code"
                             />
-                            <CodeBlock
-                                title="Controller:"
-                                code="
-                                    $request->validate(['id' => ['required', 'integer']]);
+                            <CodeBlock title="Handler:">
+                                <textarea>
+                                    #[laravel::input]
+                                    pub struct Order {
+                                        #[validate(required)]
+                                        pub id: i64,
+                                    }
 
-                                    $request->integer('id'); // 900719925474099988
-                                "
-                            />
+                                    order.id // 900719925474099988
+                                </textarea>
+                            </CodeBlock>
                         </div>
                     </div>
                 </FeatureCard>

@@ -7,23 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import contactRoutes from '@/wayfinder/routes/contacts';
-import organizationRoutes from '@/wayfinder/routes/organizations';
-import type { App, Inertia } from '@/wayfinder/types';
+import contactRoutes from '@/wayfinder/contacts';
+import organizationRoutes from '@/wayfinder/organizations';
+import type { Contact, CursorPaginator, Organization } from '@/types';
 
-type CursorPaginated<T> = {
-    data: T[];
-    next_cursor: string | null;
-    next_page_url: string | null;
-    prev_cursor: string | null;
-    prev_page_url: string | null;
-};
-
-const props = defineProps<
-    Omit<Inertia.Pages.Organizations.Show, 'contacts'> & {
-        contacts: CursorPaginated<App.Models.Contact>;
-    }
->();
+const props = defineProps<{
+    organization: Organization & { contacts_count: number };
+    contacts: CursorPaginator<Contact>;
+}>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'CRM' },

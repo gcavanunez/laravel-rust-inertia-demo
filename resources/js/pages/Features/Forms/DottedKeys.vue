@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { submitDottedKeys } from '@/wayfinder/App/Http/Controllers/Feature/FormController';
+import { store as submitDottedKeys } from '@/wayfinder/features/forms/dotted_keys';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -42,7 +42,7 @@ const parsedData = computed(
             <FeatureHeader
                 title="Dotted Keys"
                 docs="the-basics/forms#dotted-key-notation"
-                controller="app/Http/Controllers/Feature/FormController.php#L95"
+                handler="src/http/handlers/features/forms/dotted_keys.rs"
             >
                 Nested objects, arrays, and escaped dots in form field names.
             </FeatureHeader>

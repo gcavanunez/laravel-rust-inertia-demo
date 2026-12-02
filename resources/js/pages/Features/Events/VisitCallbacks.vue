@@ -103,7 +103,7 @@ function triggerWithCancelToken() {
             <FeatureHeader
                 title="Visit Callbacks"
                 docs="advanced/events#event-callbacks"
-                controller="app/Http/Controllers/Feature/EventController.php#L22"
+                handler="src/http/handlers/features/events/visit_callbacks.rs"
             >
                 Per-visit event hooks passed as options to
                 <code class="text-xs">router.visit()</code>,

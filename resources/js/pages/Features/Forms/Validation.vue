@@ -10,10 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import {
-    submitValidation,
-    submitValidationSecondary,
-} from '@/wayfinder/App/Http/Controllers/Feature/FormController';
+import { store as submitValidation } from '@/wayfinder/features/forms/validation';
+import { store as submitValidationSecondary } from '@/wayfinder/features/forms/secondary_validation';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -56,7 +54,7 @@ function submitSecondary() {
             <FeatureHeader
                 title="Validation"
                 docs="the-basics/validation"
-                controller="app/Http/Controllers/Feature/FormController.php#L56"
+                handler="src/http/handlers/features/forms/validation.rs"
             >
                 Error handling patterns. Server-side errors, error bags, and
                 manual error management.

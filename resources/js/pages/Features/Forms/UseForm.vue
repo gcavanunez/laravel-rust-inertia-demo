@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { submitUseForm } from '@/wayfinder/App/Http/Controllers/Feature/FormController';
+import { store as submitUseForm } from '@/wayfinder/features/forms/use_form';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -50,7 +50,7 @@ function submitWithTransform() {
             <FeatureHeader
                 title="useForm"
                 docs="the-basics/forms#form-helper"
-                controller="app/Http/Controllers/Feature/FormController.php#L22"
+                handler="src/http/handlers/features/forms/use_form.rs"
             >
                 Complete useForm API demonstration with all reactive state and
                 methods.

@@ -17,12 +17,15 @@ pub struct Order {
 }
 
 pub async fn show(Query(Options { preserve }): Query<Options>) -> Page {
-    inertia::render("Features/DataLoading/BigIntegers", props! {
-        preserve,
-        orderId => ORDER_ID,
-        expectedOrderId => ORDER_ID.to_string(),
-        customerId => 42,
-    })
+    inertia::render(
+        "Features/DataLoading/BigIntegers",
+        props! {
+            preserve,
+            orderId => ORDER_ID,
+            expectedOrderId => ORDER_ID.to_string(),
+            customerId => 42,
+        },
+    )
     .preserve_big_integers(preserve)
 }
 

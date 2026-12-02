@@ -93,13 +93,17 @@ function reloadResults() {
             <FeatureHeader
                 title="QUERY Visits"
                 docs="the-basics/manual-visits"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L114"
+                handler="src/http/handlers/features/navigation/query_visits.rs"
             >
                 The HTTP <code class="text-xs">QUERY</code> method is safe and
                 repeatable like <code class="text-xs">GET</code>, but sends its
                 data in the request body. A good fit for searches and filters
-                that don't fit in a query string. Laravel supports
-                <code class="text-xs">QUERY</code> routes as of version 13.35.
+                that don't fit in a query string. The Laravel Rust router only
+                knows the standard methods, so a Tower layer in
+                <code class="text-xs">src/http/middleware/query_method.rs</code>
+                routes <code class="text-xs">QUERY</code> requests as
+                <code class="text-xs">GET</code> before routing, and the handler
+                reads the filters from the body.
             </FeatureHeader>
 
             <div class="grid gap-6 lg:grid-cols-2 lg:items-start">

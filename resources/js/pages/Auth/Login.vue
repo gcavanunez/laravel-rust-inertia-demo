@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import AuthBase from '@/layouts/AuthLayout.vue';
-import { store } from '@/wayfinder/routes/login';
+import { store } from '@/wayfinder/session';
 
 defineProps<{
     status?: string;

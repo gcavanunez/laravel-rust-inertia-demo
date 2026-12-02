@@ -4,6 +4,7 @@ import type { Router } from '@inertiajs/core';
 declare module 'vite/client' {
     interface ImportMetaEnv {
         readonly VITE_APP_NAME: string;
+        readonly VITE_SOURCE_URL?: string;
         [key: string]: string | boolean | undefined;
     }
 

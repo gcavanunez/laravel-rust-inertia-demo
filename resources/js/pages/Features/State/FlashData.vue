@@ -67,10 +67,10 @@ onUnmounted(() => {
             <FeatureHeader
                 title="Flash Data"
                 docs="data-props/flash-data"
-                controller="app/Http/Controllers/Feature/StateController.php#L16"
+                handler="src/http/handlers/features/state/flash_data.rs"
             >
                 One-time messages with
-                <code class="text-xs">Inertia::flash()</code> (server) and
+                <code class="text-xs">inertia::flash()</code> (server) and
                 <code class="text-xs">router.flash()</code> (client).
             </FeatureHeader>
 
@@ -102,7 +102,7 @@ onUnmounted(() => {
                 <FeatureCard title="Server-Side Flash">
                     <template #description>
                         <code class="text-xs"
-                            >Inertia::flash('key', 'value')->back()</code
+                            >inertia.flash("key", "value").back()</code
                         >. Sends flash with a server request.
                     </template>
                     <div class="space-y-4">
@@ -148,7 +148,7 @@ onUnmounted(() => {
                         </div>
                         <p class="text-xs text-muted-foreground">
                             Each button sends a POST, the server responds with
-                            <code>Inertia::flash()</code> and a redirect back.
+                            <code>inertia::flash()</code> and a redirect back.
                         </p>
                     </div>
                 </FeatureCard>

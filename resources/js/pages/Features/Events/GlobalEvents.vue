@@ -77,7 +77,7 @@ onUnmounted(() => {
             <FeatureHeader
                 title="Global Events"
                 docs="advanced/events#registering-listeners"
-                controller="app/Http/Controllers/Feature/EventController.php#L12"
+                handler="src/http/handlers/features/events/global_events.rs"
             >
                 Router event system with
                 <code class="text-xs">router.on()</code>. Fires on every Inertia

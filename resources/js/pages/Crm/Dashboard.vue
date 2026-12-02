@@ -10,20 +10,16 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { dashboard } from '@/wayfinder/routes';
-import contacts from '@/wayfinder/routes/contacts';
-import type { Inertia } from '@/wayfinder/types';
+import { show as dashboard } from '@/wayfinder/dashboard';
+import contacts from '@/wayfinder/contacts';
+import type { Note } from '@/types';
 
-defineProps<
-    Omit<
-        Inertia.Pages.Crm.Dashboard,
-        'totalContacts' | 'totalOrganizations' | 'recentNotesCount'
-    > & {
-        totalContacts?: number;
-        totalOrganizations?: number;
-        recentNotesCount?: number;
-    }
->();
+defineProps<{
+    totalContacts?: number;
+    totalOrganizations?: number;
+    recentNotesCount?: number;
+    recentActivity: Note[];
+}>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: dashboard().url },

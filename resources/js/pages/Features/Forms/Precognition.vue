@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import { storeAccount } from '@/wayfinder/App/Http/Controllers/Feature/FormController';
+import { store as storeAccount } from '@/wayfinder/features/forms/precognition';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Forms' },
@@ -39,7 +39,7 @@ form.setValidationTimeout(500);
             <FeatureHeader
                 title="Precognition"
                 docs="the-basics/forms#precognition"
-                controller="app/Http/Controllers/Feature/FormController.php#L71"
+                handler="src/http/handlers/features/forms/precognition.rs"
             >
                 Real-time server-side validation on field change. No page
                 submission needed.

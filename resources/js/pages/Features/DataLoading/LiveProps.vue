@@ -10,11 +10,9 @@ import { Button } from '@/components/ui/button';
 import { addToast } from '@/composables/useFlashToast';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
-import {
-    addReaction,
-    burstTicks,
-    castVote,
-} from '@/wayfinder/App/Http/Controllers/Feature/LivePropsController';
+import { store as addReaction } from '@/wayfinder/features/data_loading/live_props/reactions';
+import { store as burstTicks } from '@/wayfinder/features/data_loading/live_props/ticks';
+import { store as castVote } from '@/wayfinder/features/data_loading/live_props/votes';
 
 type Framework = 'vue' | 'react' | 'svelte';
 type Reaction = 'thumbsUp' | 'party' | 'heart' | 'rocket';
@@ -198,7 +196,7 @@ onUnmounted(() => stopListening.forEach((stop) => stop()));
             <FeatureHeader
                 title="Live Props"
                 docs="data-props/live-props"
-                controller="app/Http/Controllers/Feature/LivePropsController.php#L25"
+                handler="src/http/handlers/features/data_loading/live_props.rs"
             >
                 Props that refresh themselves when a broadcast event fires,
                 delivered here over Laravel Reverb. Every visitor listens on the
@@ -254,8 +252,7 @@ onUnmounted(() => stopListening.forEach((stop) => stop()));
                         </div>
 
                         <p class="text-sm" data-test="your-vote">
-                            You are <strong>{{ visitor }}</strong
-                            >.
+                            You are <strong>{{ visitor }}</strong>.
                             <template v-if="yourVote">
                                 Your vote:
                                 <strong>{{
@@ -296,24 +293,20 @@ onUnmounted(() => stopListening.forEach((stop) => stop()));
                             </Button>
                             <p class="text-xs text-muted-foreground">
                                 Broadcasts with
-                                <code>toOthers()</code>, so only other tabs and
+                                <code>to_others()</code>, so only other tabs and
                                 visitors refresh.
                             </p>
                         </div>
 
-                        <CodeBlock
-                            code="
-                            'votes' => Inertia::live(
-                                fn () => $this->votes(),
-                                on: VoteCast::class,
-                            ),
+                        <CodeBlock>
+                            <textarea>
+                            votes => inertia::lazy(async || votes().await)
+                                .live(inertia::on_channel::<VoteCast>(channel()?)),
 
-                            'yourVote' => Inertia::live(
-                                fn () => $this->voteOf($visitor),
-                                on: VoteCast::class,
-                            ),
-                        "
-                        />
+                            yourVote => inertia::lazy(async move || vote_of(visitor).await)
+                                .live(inertia::on_channel::<VoteCast>(channel()?)),
+                            </textarea>
+                        </CodeBlock>
                     </div>
                 </FeatureCard>
 
@@ -321,8 +314,8 @@ onUnmounted(() => stopListening.forEach((stop) => stop()));
                     <template #description>
                         <code class="text-xs">ReactionAdded</code> carries the
                         new counts with
-                        <code class="text-xs">Inertia::broadcastProps()</code>,
-                        so pages write them in without making a request.
+                        <code class="text-xs">Broadcast::broadcast_props()</code
+                        >, so pages write them in without making a request.
                     </template>
                     <div class="space-y-4">
                         <div class="flex flex-wrap gap-2">
@@ -352,16 +345,15 @@ onUnmounted(() => stopListening.forEach((stop) => stop()));
                             >
                         </p>
 
-                        <CodeBlock
-                            code="
-                            public function broadcastWith(): array
-                            {
-                                return Inertia::broadcastProps([
-                                    'reactions' => $this->reactions,
-                                ]);
+                        <CodeBlock>
+                            <textarea>
+                            impl Broadcast for ReactionAdded {
+                                fn broadcast_props(&self) -> laravel::Result<Value> {
+                                    Ok(json!({ "reactions": self.reactions }))
+                                }
                             }
-                        "
-                        />
+                            </textarea>
+                        </CodeBlock>
                     </div>
                 </FeatureCard>
 
@@ -430,15 +422,13 @@ onUnmounted(() => stopListening.forEach((stop) => stop()));
                             </div>
                         </div>
 
-                        <CodeBlock
-                            code="
-                            'slowTicks' => Inertia::live(
-                                fn () => $this->ticks(),
-                                on: CounterTicked::class,
-                                throttle: 3000,
-                            ),
-                        "
-                        />
+                        <CodeBlock>
+                            <textarea>
+                            slowTicks => inertia::lazy(async || LiveTick::query().count().await)
+                                .live(inertia::on_channel::<CounterTicked>(channel()?))
+                                .throttle(3.seconds()),
+                            </textarea>
+                        </CodeBlock>
                     </div>
                 </FeatureCard>
 

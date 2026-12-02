@@ -36,20 +36,23 @@ pub async fn index(Query(filters): Query<ContactFilters>) -> Page {
     let ContactFilters { search, favorite } = &filters;
     let (search, favorite) = (search.clone(), *favorite);
 
-    inertia::render("Contacts/Index", props! {
-        contacts => inertia::scroll_with(async move || {
-            Contact::query()
-                .with(Contact::organization)
-                .when(!search.is_empty(), |query| query.filter(Contact::matching(&search)))
-                .when(favorite, |query| query.filter(Contact::is_favorited()))
-                .order_by(Contact::first_name)
-                .order_by(Contact::last_name)
-                .order_by(Contact::id)
-                .cursor_paginate(15)
-                .await
-        }),
-        filters,
-    })
+    inertia::render(
+        "Contacts/Index",
+        props! {
+            contacts => inertia::scroll_with(async move || {
+                Contact::query()
+                    .with(Contact::organization)
+                    .when(!search.is_empty(), |query| query.filter(Contact::matching(&search)))
+                    .when(favorite, |query| query.filter(Contact::is_favorited()))
+                    .order_by(Contact::first_name)
+                    .order_by(Contact::last_name)
+                    .order_by(Contact::id)
+                    .cursor_paginate(15)
+                    .await
+            }),
+            filters,
+        },
+    )
 }
 
 pub async fn create() -> laravel::Result<Page> {
@@ -71,18 +74,21 @@ pub async fn show(mut contact: Contact) -> laravel::Result<Page> {
 
     let contact_id = contact.id;
 
-    Ok(inertia::render("Contacts/Show", props! {
-        contact,
-        notes => inertia::defer(async move || {
-            Note::query()
-                .filter(Note::contact_id.eq(contact_id))
-                .with(Note::user)
-                .latest(Note::created_at)
-                .order_by(Note::id.desc())
-                .get()
-                .await
-        }),
-    }))
+    Ok(inertia::render(
+        "Contacts/Show",
+        props! {
+            contact,
+            notes => inertia::defer(async move || {
+                Note::query()
+                    .filter(Note::contact_id.eq(contact_id))
+                    .with(Note::user)
+                    .latest(Note::created_at)
+                    .order_by(Note::id.desc())
+                    .get()
+                    .await
+            }),
+        },
+    ))
 }
 
 pub async fn edit(mut contact: Contact) -> laravel::Result<Page> {

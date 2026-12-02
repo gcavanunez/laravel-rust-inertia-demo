@@ -21,20 +21,29 @@ pub struct Vote {
 pub async fn store(session: Session, Valid(vote): Valid<Vote>) -> laravel::Result<NoContent> {
     let visitor = visitor(&session);
 
-    let existing = LiveVote::query()
-        .filter(LiveVote::visitor.eq(&visitor))
-        .first()
-        .await?;
+    let existing = LiveVote::query().filter(LiveVote::visitor.eq(&visitor)).first().await?;
 
     match existing {
         Some(current) if current.framework == vote.framework => return Ok(NoContent),
-        Some(mut current) => update!(current { framework: &vote.framework }).await?,
+        Some(mut current) => {
+            update!(current {
+                framework: &vote.framework
+            })
+            .await?
+        }
         None => {
-            create!(LiveVote { visitor: &visitor, framework: &vote.framework }).await?;
+            create!(LiveVote {
+                visitor: &visitor,
+                framework: &vote.framework
+            })
+            .await?;
         }
     }
 
-    let cast = broadcast::event(VoteCast { visitor, framework: vote.framework });
+    let cast = broadcast::event(VoteCast {
+        visitor,
+        framework: vote.framework,
+    });
 
     if vote.to_others {
         cast.to_others().await?;

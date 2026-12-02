@@ -36,7 +36,7 @@ const breadcrumbs: BreadcrumbItem[] = [
             <FeatureHeader
                 title="Optional Props"
                 docs="data-props/partial-reloads#lazy-data-evaluation"
-                controller="app/Http/Controllers/Feature/DataLoadingController.php#L162"
+                handler="src/http/handlers/features/data_loading/optional_props.rs"
             >
                 Compare regular, optional, and deferred prop loading behaviors.
             </FeatureHeader>
@@ -69,7 +69,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                 <!-- Optional prop -->
                 <FeatureCard title="Optional Prop">
                     <template #description>
-                        <code class="text-xs">Inertia::optional()</code>. Only
+                        <code class="text-xs">inertia::optional()</code>. Only
                         loaded when explicitly requested via partial reload.
                     </template>
                     <div class="space-y-3">
@@ -116,7 +116,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                 <!-- Deferred prop -->
                 <FeatureCard title="Deferred Prop">
                     <template #description>
-                        <code class="text-xs">Inertia::defer()</code>.
+                        <code class="text-xs">inertia::defer()</code>.
                         Automatically loaded after the initial page render.
                     </template>
                     <div class="space-y-3">

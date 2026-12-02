@@ -1,9 +1,12 @@
 use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
 use laravel::http::layer;
+use laravel::inertia::props;
 use laravel::prelude::*;
 use laravel::{Application, inertia, model};
+use serde_json::json;
 
+use crate::http::handlers::features::errors::http_exceptions::SimulatedServerError;
 use crate::http::middleware::{HandleInertiaRequests, handle_appearance, route_query_as_get, throttle_requests};
 use crate::models::User;
 use crate::routes;
@@ -35,6 +38,15 @@ pub fn configure() -> ApplicationBuilder {
             });
         })
         .with_errors(|errors, _| {
+            errors.render(|error: &SimulatedServerError, request, status| {
+                let page = request.inertia()?.render(
+                    "ErrorPage",
+                    props! { error => json!({ "status": status.as_u16(), "message": error.to_string() }) },
+                );
+
+                Some((status, page).into_response())
+            });
+
             errors.respond(|response, _error, request| {
                 if response.status() == 419 && request.header("X-Inertia").is_some() {
                     return Redirect::back()

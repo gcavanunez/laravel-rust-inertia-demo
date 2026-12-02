@@ -31,7 +31,7 @@ const textInput = ref('');
             <FeatureHeader
                 title="Preserve State"
                 docs="the-basics/manual-visits#state-preservation"
-                controller="app/Http/Controllers/Feature/NavigationController.php#L25"
+                handler="src/http/handlers/features/navigation/preserve_state.rs"
             >
                 Compare navigation with and without preserveState to see how
                 local component state behaves.
