@@ -4,16 +4,22 @@ import '../css/app.css';
 import { initializeTheme } from './composables/useAppearance';
 import { configureEcho } from '@laravel/echo-vue';
 
+// Live props need a Reverb server. Without one, such as on a host with no WebSockets resource,
+// pages still render and live props keep the values they loaded with...
+const hasReverb = Boolean(import.meta.env.VITE_REVERB_APP_KEY);
+
 // Laravel Rust broadcasts events under their struct names, without an `App.Events` namespace...
-configureEcho({
-    broadcaster: 'reverb',
-    namespace: false,
-});
+if (hasReverb) {
+    configureEcho({
+        broadcaster: 'reverb',
+        namespace: false,
+    });
+}
 
 const appName = import.meta.env.VITE_APP_NAME || 'Inertia Kitchen Sink';
 
 void createInertiaApp({
-    live: echo(),
+    ...(hasReverb ? { live: echo() } : {}),
     title: (title) => (title ? `${title} - ${appName}` : appName),
     defaults: {
         visitOptions: (href, options) => ({
