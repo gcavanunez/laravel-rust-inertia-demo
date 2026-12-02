@@ -1,17 +1,15 @@
-use laravel::db::seeder;
-use laravel::model::create;
+mod demo_data;
+mod users;
 
-use crate::models::User;
+use laravel::db::seeder;
+
+pub use demo_data::demo_data;
+pub use users::users;
 
 #[seeder(default, without_events)]
 pub async fn database() -> laravel::Result<()> {
-    // User::factory().count(10).create().await?;
-
-    create!(User::factory() {
-        name: "Test User",
-        email: "test@example.com",
-    })
-    .await?;
+    users().await?;
+    demo_data().await?;
 
     Ok(())
 }

@@ -1,7 +1,9 @@
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
-use laravel::model::{Faker, IntoCreate, create, factory, model};
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
+
+use crate::models::Note;
 
 #[model]
 #[derive(Authenticatable)]
@@ -16,6 +18,14 @@ pub struct User {
     pub remember_token: Option<RememberToken>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+
+    #[has_many]
+    pub notes: HasMany<Note>,
+}
+
+impl User {
+    /// The login every visitor of the demo shares.
+    pub const DEMO_EMAIL: &str = "test@example.com";
 }
 
 #[factory(User)]

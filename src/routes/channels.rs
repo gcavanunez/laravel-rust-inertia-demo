@@ -1,5 +1,4 @@
 use laravel::broadcast::Channels;
 
-pub fn routes(channel: &mut Channels) {
-    channel.private("example-channel", async || true);
-}
+// The demo only broadcasts on public channels, which need no authorization...
+pub fn routes(_channel: &mut Channels) {}

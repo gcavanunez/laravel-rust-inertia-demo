@@ -1,11 +1,9 @@
+mod appearance;
 mod handle_inertia_requests;
+mod query_method;
+mod throttle;
 
-use laravel::http::{Next, middleware};
-use laravel::prelude::*;
-
+pub use appearance::handle_appearance;
 pub use handle_inertia_requests::HandleInertiaRequests;
-
-#[middleware]
-pub async fn example_middleware(request: Request, next: Next) -> Response {
-    next.run(request).await
-}
+pub use query_method::{QueryMethod, route_query_as_get};
+pub use throttle::{throttle_broadcasts, throttle_requests};
